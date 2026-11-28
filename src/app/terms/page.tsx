@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 import { RULES } from "@/lib/config";
 
-export const metadata: Metadata = { title: "Terms of service · Reserve Parking" };
+export const metadata: Metadata = { title: "Terms of service" };
 
 const CONTACT = "sajal.sameer12345@gmail.com";
 
