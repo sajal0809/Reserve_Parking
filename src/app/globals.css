@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@import "@fontsource-variable/urbanist";
+@import "@fontsource/dm-mono/400.css";
+@import "@fontsource/dm-mono/500.css";
+
+/*
+  Matches the landing page (public/index.html), built with Taste Skill 2.5.1 (MIT, Leonxlnx/taste-skill):
+  palette blue-black-cornflower (near-black ground, sky-blue accent, like a basement car park under strip lights
+  and the blue parking sign at its entrance), type Urbanist + DM Mono, radius soft (8 / 12 / 20), tonal buttons,
+  the arc mark. The bay map and the pass keep floor-marking yellow and cone orange inside the product's own UI.
+*/
+@theme {
+  --font-sans: "Urbanist Variable", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+
+  /* palette blue-black-cornflower (dark) */
+  --color-concrete: #0a0d14;      /* page (--p-bg) */
+  --color-slab: #131824;          /* cards, sheets (--p-surface) */
+  --color-raised: #1b2130;        /* active rows, inputs on cards, quiet notices */
+  --color-kerb: rgb(233 237 243 / 0.10); /* hairline: ink at 10% */
+  --color-kerb-strong: rgb(233 237 243 / 0.18);
+  --color-ink: #e9edf3;           /* primary text (--p-ink) */
+  --color-ink-soft: #c3c9d3;      /* secondary text, 7:1+ on the page */
+  --color-ink-muted: #8891a1;     /* labels and meta (--p-muted) */
+
+  /* the one accent: sky blue (--p-action); its label is the page ink */
+  --color-sign: #5ab9fc;
+  --color-sign-deep: #8ccdfd;     /* hover: one step lighter on a dark page */
+  --color-sign-ink: #0a0d14;
+  --color-sign-wash: rgb(90 185 252 / 0.12);
+
+  /* product UI only: map + pass */
+  --color-marking: #f2c230;
+  --color-marking-wash: #2b2715;
+  --color-cone: #e8601c;
+  --color-asphalt: #22272f;
+
+  /* meaning only, toned for a dark ground */
+  --color-go: #34a873;
+  --color-stop: #f07171;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 20px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-concrete);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+}
+
+/* one icon stroke everywhere */
+svg.lucide {
+  stroke-width: 1.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sign);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Bay map (moment) ───────────────────────────────────── */
+.asphalt {
+  background: linear-gradient(180deg, #252a33 0%, #20242c 100%);
+}
+
+/* A parking bay: painted side lines + back line, open on the aisle side. */
+.bay {
+  position: relative;
+  border-left: 2px solid rgba(255, 255, 255, 0.82);
+  border-right: 2px solid rgba(255, 255, 255, 0.82);
+  margin-right: -2px; /* adjacent bays share a painted line */
+}
+.bay[data-facing="down"] { border-top: 2px solid rgba(255, 255, 255, 0.82); }
+.bay[data-facing="up"]   { border-bottom: 2px solid rgba(255, 255, 255, 0.82); }
+
+.bay-blocked {
+  background-image: repeating-linear-gradient(135deg, rgba(242, 194, 48, 0.5) 0 8px, transparent 8px 16px);
+}
+
+.aisle-line {
+  background-image: linear-gradient(90deg, var(--color-marking) 0 20px, transparent 20px 40px);
+  background-size: 40px 2px;
+  background-repeat: repeat-x;
+  height: 2px;
+}
+
+/* Pass: punched ticket edge */
+.ticket-edge {
+  -webkit-mask: radial-gradient(circle 8px at 0 50%, transparent 98%, #000) left, radial-gradient(circle 8px at 100% 50%, transparent 98%, #000) right;
+  -webkit-mask-size: 51% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask: radial-gradient(circle 8px at 0 50%, transparent 98%, #000) left, radial-gradient(circle 8px at 100% 50%, transparent 98%, #000) right;
+  mask-size: 51% 100%;
+  mask-repeat: no-repeat;
+}
+
+/* The one entrance: sheets and fresh results fade and rise a few px. */
+@keyframes settle {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+.settle { animation: settle 320ms var(--ease-out-soft); }
+
+dialog::backdrop { background: rgba(5, 7, 12, 0.7); }

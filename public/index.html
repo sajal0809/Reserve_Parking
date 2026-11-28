@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reserve Parking: mall parking bays you book before you arrive</title>
+<meta name="description" content="Choose a mall, a time and the exact bay, pay ₹10 an hour online, and show a QR pass to the attendant who keeps the bay coned off for you.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reserve Parking: mall parking bays you book before you arrive">
+<meta property="og:description" content="Pick the exact bay at Gardens Galleria or DLF Mall of India in Noida, pay ₹10 an hour, and park with a QR pass.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0d14">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
+  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
+  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
+  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
+  --font-display: "Urbanist", system-ui, sans-serif;
+  --font-text: "Urbanist", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<!-- page CSS: only what sits inside a visual (the product's own UI drawn in HTML), and one --p-h per card group -->
+<style>
+  /* the product's own pieces: a strip of bays, the pass, the booking summary (hero collage, app frame, cards) */
+  .pk { font-family: var(--font-text); color: var(--u-ink, #e9edf3); }
+  .pk-mono { font-family: var(--font-mono); }
+  .pk-card { background: #f4f6f9; color: #0f141c; border-radius: 12px; padding: 16px; }
+  .pk-card small { display: block; color: #5d6676; font-size: 13px; line-height: 18px; }
+  .pk-card strong { display: block; font-size: 16px; font-weight: 500; line-height: 22px; }
+  .pk-plate { display: inline-block; border: 1.5px solid currentColor; border-radius: 4px; padding: 0 6px; font-family: var(--font-mono); font-size: 13px; font-weight: 500; line-height: 20px; }
+  .pk-code { display: grid; place-items: center; min-width: 56px; height: 56px; border-radius: 8px; background: #22272f; color: #f2c230; font-family: var(--font-mono); font-size: 22px; font-weight: 500; }
+  .pk-row { display: flex; align-items: center; gap: 12px; }
+  .pk-row + .pk-row { margin-top: 12px; }
+  .pk-qr { width: 72px; height: 72px; border-radius: 4px; background:
+      conic-gradient(from 90deg at 3px 3px, #0f141c 90deg, #fff 0) 0 0 / 9px 9px; outline: 6px solid #fff; outline-offset: -6px; }
+  .pk-btn { display: block; margin-top: 12px; border-radius: 8px; background: #1a4fd1; color: #fff; text-align: center; font-size: 14px; font-weight: 500; line-height: 36px; }
+  .pk-btn--go { background: #15803d; }
+  .pk-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #15803d; margin-right: 6px; vertical-align: 1px; }
+  .pk-dot--cone { background: #e8601c; } .pk-dot--blue { background: #1a4fd1; } .pk-dot--grey { background: #8891a1; }
+  .pk-sum dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 12px 0 0; font-size: 14px; line-height: 20px; }
+  .pk-sum dt { color: #5d6676; } .pk-sum dd { margin: 0; text-align: right; }
+  .pk-sum .pk-total { font-family: var(--font-mono); font-size: 20px; font-weight: 500; }
+
+  /* the bay map: rows of painted bays facing an aisle */
+  .pk-map { background: #22272f; border-radius: 12px; padding: 16px; color: rgba(255,255,255,.62); font-size: 12px; line-height: 16px; }
+  .pk-map__row { display: flex; }
+  .pk-bay { position: relative; flex: 1 1 0; min-width: 0; height: 76px; border: 2px solid rgba(255,255,255,.8); border-bottom: 0; margin-right: -2px; }
+  .pk-map__row--up .pk-bay { border-top: 0; border-bottom: 2px solid rgba(255,255,255,.8); }
+  .pk-bay b { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: rgba(255,255,255,.9); }
+  .pk-map__row--up .pk-bay b { top: 8px; bottom: auto; }
+  .pk-bay--mine { background: #f2c230; } .pk-bay--mine b { color: #0f141c; }
+  .pk-bay--car::before { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 38px; margin: -24px 0 0 -11px; border-radius: 7px; background: #8d99a6; box-shadow: inset 0 7px 0 -3px #1f2a33, inset 0 -6px 0 -3px #1f2a33; }
+  .pk-map__row--up .pk-bay--car::before { margin-top: -14px; }
+  .pk-bay--cone::before { content: ""; position: absolute; left: 50%; top: 50%; margin: -22px 0 0 -9px; border: 9px solid transparent; border-bottom: 22px solid #e8601c; border-top: 0; }
+  .pk-aisle { height: 32px; display: flex; align-items: center; }
+  .pk-aisle::before { content: ""; flex: 1; height: 2px; background: repeating-linear-gradient(90deg, #f2c230 0 16px, transparent 16px 32px); opacity: .8; }
+  .pk-map__head { display: flex; justify-content: space-between; margin-bottom: 8px; }
+
+  /* hero collage pieces */
+  .hero--triptych .ly-piece.pk { background: transparent; }
+
+  /* app frame: the operator's day beside the bay map */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+  .pk-list { padding: 16px 20px; font-size: 14px; line-height: 20px; color: var(--u-ink); }
+  .pk-list h4 { margin: 0 0 12px; font-size: 14px; font-weight: 500; }
+  .pk-list__row { display: grid; grid-template-columns: 96px 40px 1fr; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--u-line); }
+  .pk-list__row span:first-child { font-family: var(--font-mono); font-size: 13px; color: var(--u-muted); }
+  .pk-list__row b { font-family: var(--font-mono); font-weight: 500; }
+  .pk-list__row em { font-style: normal; color: var(--u-muted); font-size: 13px; }
+  .pk-open { padding: 16px 20px; }
+  .pk-open .pk-map { margin-top: 12px; }
+  .pk-open__bar { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--u-ink); }
+  .pk-open__bar span { border: 1px solid var(--u-border); border-radius: 8px; padding: 6px 10px; }
+  .pk-open__bar span.on { border-color: #5ab9fc; color: #5ab9fc; }
+
+  /* steps and places panels */
+  #steps .panel, #places .panel { --p-h: 300px; }
+  @media (max-width: 639px) { #places .panel { --p-h: 172px !important; } #places .pk-bay { height: 48px; } #places .pk-map__head { display: none; } }
+  .pk-in { position: absolute; left: 24px; right: 24px; top: 32px; }
+  @media (max-width: 639px) { #steps .panel, #places .panel { --p-h: 220px; } .pk-in { left: 16px; right: 16px; top: 16px; } }
+  .pk-check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 20px; margin-top: 12px; }
+  .pk-check i { flex: none; width: 16px; height: 16px; border-radius: 4px; background: #0f141c; margin-top: 2px; box-shadow: inset 0 0 0 4px #0f141c, inset 0 0 0 9px #fff; }
+
+  .pk-card--dark { background: #22272f; color: #e9edf3; } .pk-card--dark small { color: #a3abb8; }
+  .pk-note { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: #2b3340; }
+  .pk-field { border: 1px solid #c9cfd8; border-radius: 8px; padding: 8px 12px; }
+  .pk-btn--line { background: transparent; color: #b4232a; box-shadow: inset 0 0 0 1px #d5d9e0; }
+  .pk-panel { --p-h: 340px; position: relative; }
+  @media (max-width: 639px) {
+    .hero--triptych .ly-collage__set > .ly-piece:not(:first-child) { display: none; }
+    .hero--triptych .ly-collage__set > .ly-piece:first-child { left: 4% !important; width: 92% !important; }
+    .pk-panel { --p-h: 200px; }
+  }
+  /* prices */
+  #prices .rows__value { font-family: var(--font-mono); }
+  .place-search { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s-3); }
+  .place-search .field { flex: 1 1 260px; }
+  .place-more { margin-top: var(--s-5); }
+  .place-more a { color: var(--accent); font-weight: 500; }
+</style>
+</head>
+<body>
+<!-- type: software (site-kind software)
+     deal: hero triptych, nav nav-centre, close close-type, footer footer-dark, rhythm surface-pairs, buttons tonal,
+           mark arc, ground sky, effect grain-gradient (hero collage), card grounds: none fit, the lit ground
+     moments: word-highlight in #promise
+     palette blue-black-cornflower: the near-black ground and sky-blue accent answer a basement car park under strip
+     lights and the blue parking sign at its entrance. type urbanist (Urbanist + DM Mono): the first pairing, onest, set the h1 on four lines at its 34 characters (hero-lines). -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Reserve Parking</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#bays">Bays</a></div>
+      <div class="nav__item"><a class="nav__link" href="#steps">Steps</a></div>
+      <div class="nav__item"><a class="nav__link" href="#prices">Prices</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="#places">Places <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Noida</p>
+              <a href="/m/gardens-galleria">Gardens Galleria<span>21 bays in basement B1</span></a>
+              <a href="/m/dlf-mall-of-india">DLF Mall of India<span>16 bays on level P1</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="/signin?next=/bookings" data-account>Sign in</a>
+      <a class="btn btn--primary" href="#places">Book a bay</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-3">
+        <h1 id="hero-h">Mall parking, booked ahead</h1>
+        <p class="hero__lead">Pick the exact bay and your hours in Noida, pay ₹10 an hour, and show a QR pass at the coned-off section.</p>
+      </div>
+      <div class="ly-collage span-6 start-4" data-fx="grain-gradient" data-fx-seed="7" role="img" aria-label="Bay A3 picked on the floor plan of Gardens Galleria, the QR pass with the number plate, and the booking summary for ₹20">
+        <div class="ly-collage__set is-on">
+          <div class="ly-piece pk" style="left: 4%; top: 6%; width: 64%">
+            <div class="pk-map">
+              <div class="pk-map__head"><span>Basement B1</span><span>Row A</span></div>
+              <div class="pk-map__row"><div class="pk-bay pk-bay--car"><b>A1</b></div><div class="pk-bay"><b>A2</b></div><div class="pk-bay pk-bay--mine"><b>A3</b></div><div class="pk-bay pk-bay--car"><b>A4</b></div><div class="pk-bay"><b>A5</b></div></div>
+              <div class="pk-aisle"></div>
+              <div class="pk-map__row pk-map__row--up"><div class="pk-bay pk-bay--cone"><b>B1</b></div><div class="pk-bay"><b>B2</b></div><div class="pk-bay pk-bay--car"><b>B3</b></div><div class="pk-bay"><b>B4</b></div><div class="pk-bay"><b>B5</b></div></div>
+            </div>
+          </div>
+          <div class="ly-piece pk" style="left: 4%; top: 52%; width: 46%">
+            <div class="pk-card pk-card--dark">
+              <div class="pk-row"><span class="pk-code">A3</span><span><strong>You're booked</strong><small>Arrive by 6:10 pm</small></span></div>
+              <div class="pk-row" style="justify-content: space-between; margin-top: 16px"><span class="pk-plate">DL 3C AB 1234</span><span class="pk-qr" aria-hidden="true"></span></div>
+            </div>
+          </div>
+          <div class="ly-piece pk" style="left: 56%; top: 46%; width: 40%">
+            <div class="pk-card pk-sum">
+              <div class="pk-row"><span class="pk-code">A3</span><span><strong>Row A, Arrival</strong><small>Gardens Galleria</small></span></div>
+              <dl><dt>Today</dt><dd>6:00 to 8:00 pm</dd><dt>2 × ₹10</dt><dd class="pk-total">₹20</dd></dl>
+              <span class="pk-btn">Reserve A3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="#places">Book a bay</a></div>
+    </div></div>
+  </section>
+
+  <section class="section" id="bays" aria-labelledby="bays-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="bays-h" class="span-5">Every bay in the section, live</h2>
+        <p class="span-6 start-7">The attendant's board lists today's bookings beside the floor plan. Booked bays show their hours, coned bays wait for their car, and the map refreshes every 5 seconds.</p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="The attendant's board at Gardens Galleria: today's bookings beside the floor plan with bay A3 booked">
+        <div class="app__pane app__pane--list">
+          <div class="pk-list">
+            <h4>Gardens Galleria, today</h4>
+            <div class="pk-list__row"><span>10:00–12:00</span><b>B3</b><em><span class="pk-dot pk-dot--grey"></span>Completed</em></div>
+            <div class="pk-list__row"><span>12:30–2:30</span><b>A1</b><em><span class="pk-dot pk-dot--blue"></span>Parked</em></div>
+            <div class="pk-list__row"><span>1:00–4:00</span><b>A4</b><em><span class="pk-dot pk-dot--blue"></span>Parked</em></div>
+            <div class="pk-list__row"><span>3:30–5:30</span><b>B3</b><em><span class="pk-dot pk-dot--blue"></span>Parked</em></div>
+            <div class="pk-list__row"><span>6:00–8:00</span><b>A3</b><em><span class="pk-dot"></span>Confirmed</em></div>
+            <div class="pk-list__row"><span>7:30–9:30</span><b>B1</b><em><span class="pk-dot"></span>Confirmed</em></div>
+            <div class="pk-list__row"><span>8:00–9:00</span><b>C2</b><em><span class="pk-dot pk-dot--cone"></span>Awaiting payment</em></div>
+            <div class="pk-list__row"><span>8:30–10:30</span><b>C4</b><em><span class="pk-dot"></span>Confirmed</em></div>
+            <div class="pk-list__row"><span>9:00–11:00</span><b>A5</b><em><span class="pk-dot"></span>Confirmed</em></div>
+            <div class="pk-list__row"><span>9:30–10:30</span><b>D2</b><em><span class="pk-dot"></span>Confirmed</em></div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open">
+          <div class="pk-open">
+            <div class="pk-open__bar"><span class="on">Today</span><span>Tomorrow</span><span>Wed 25 Nov</span><span class="pk-mono">6:00 pm</span><span class="pk-mono">2 hours</span></div>
+            <div class="pk-map">
+              <div class="pk-map__head"><span>Basement B1, near the lifts</span><span>Lifts</span></div>
+              <div class="pk-map__row"><div class="pk-bay pk-bay--car"><b>A1</b></div><div class="pk-bay"><b>A2</b></div><div class="pk-bay pk-bay--mine"><b>A3</b></div><div class="pk-bay pk-bay--car"><b>A4</b></div><div class="pk-bay"><b>A5</b></div></div>
+              <div class="pk-aisle"></div>
+              <div class="pk-map__row pk-map__row--up"><div class="pk-bay pk-bay--cone"><b>B1</b></div><div class="pk-bay"><b>B2</b></div><div class="pk-bay pk-bay--car"><b>B3</b></div><div class="pk-bay"><b>B4</b></div><div class="pk-bay"><b>B5</b></div></div>
+              <div class="pk-aisle"></div>
+              <div class="pk-map__row"><div class="pk-bay"><b>C1</b></div><div class="pk-bay pk-bay--cone"><b>C2</b></div><div class="pk-bay"><b>C3</b></div><div class="pk-bay pk-bay--cone"><b>C4</b></div><div class="pk-bay"><b>C5</b></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="steps" style="--hm: 2" aria-labelledby="steps-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="steps-h">Park in 3 steps</h2></div>
+      <div class="grid">
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num">1</span>
+          <h3>Book a bay and hours</h3>
+          <p>Choose the day, your arrival time and how long you stay, then the bay itself.</p>
+          <div class="panel">
+            <div class="pk-in pk"><div class="pk-card pk-sum">
+              <div class="pk-row"><span class="pk-code">B2</span><span><strong>Row B, Central</strong><small>Tomorrow, 4:30 pm</small></span></div>
+              <dl><dt>3 × ₹10</dt><dd class="pk-total">₹30</dd></dl>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num">2</span>
+          <h3>Show your pass at the bay</h3>
+          <p>Arrive within 10 minutes of your start. The attendant checks your number plate.</p>
+          <div class="panel">
+            <div class="pk-in pk"><div class="pk-card">
+              <div class="pk-row" style="justify-content: space-between"><span class="pk-code">B2</span><span class="pk-qr" aria-hidden="true"></span></div>
+              <div class="pk-row"><span class="pk-plate">UP 16 BT 2211</span><small>Arrive by 4:40 pm</small></div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num">3</span>
+          <h3>Leave the bay when you're done</h3>
+          <p>Take the mall's normal ticket at the gate. The attendant frees the bay after you leave.</p>
+          <div class="panel">
+            <div class="pk-in pk"><div class="pk-card">
+              <small>Bay B2</small>
+              <div class="pk-check"><i aria-hidden="true"></i><span>The car has left and bay B2 is empty</span></div>
+              <span class="pk-btn pk-btn--go">Mark bay B2 empty</span>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement ground-surface" id="promise" data-moment="word-highlight" aria-label="How your bay is kept">
+    <div class="wrap">
+      <p class="t-label">How your bay is kept</p>
+      <p class="mo-wh__text">From the moment you pay, your bay stays <strong>coned off</strong>. The attendant moves the cone when your plate matches the pass, and frees the bay only after checking it is empty.</p>
+    </div>
+  </section>
+
+  <section class="section" id="prices" aria-labelledby="prices-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <h2 id="prices-h">Prices and cancellation</h2>
+          <p>One rate for every bay. The mall's own parking ticket is paid at the gate as usual.</p>
+          <div class="panel pk-panel" style="margin-top: var(--s-7)">
+            <div class="pk-in pk"><div class="pk-card">
+              <small>Cancel this booking</small>
+              <strong>Bay A3, today from 6:00 pm</strong>
+              <p class="pk-note">You paid ₹20. The cancellation charge is 25%, so ₹15 goes back to your card or UPI.</p>
+              <span class="pk-btn pk-btn--line">Cancel booking</span>
+            </div></div>
+          </div>
+        </div>
+        <ul class="rows span-6 start-7">
+          <li><span class="rows__name">Any bay, per hour</span><span class="rows__value">₹10</span></li>
+          <li><span class="rows__name">Extra hours from your pass</span><span class="rows__value">₹10</span></li>
+          <li><span class="rows__name">Cancel more than 1 hour before</span><span class="rows__value">25% charge</span></li>
+          <li><span class="rows__name">Cancel in the last hour</span><span class="rows__value">50% charge</span></li>
+          <li><span class="rows__name">Cancel after your start time</span><span class="rows__value">No refund</span></li>
+          <li><span class="rows__name">Unpaid hold</span><span class="rows__value">10 minutes</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="places" aria-labelledby="places-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="places-h">Places with reserved bays</h2>
+        <p>Malls across Delhi, Noida, Greater Noida, Gurugram, Ghaziabad and Faridabad. Search for yours, or start with one of these two.</p>
+        <form class="place-search" action="/places" method="get" role="search">
+          <label class="field"><span>Mall, area or city</span><input type="search" name="q" placeholder="Try Saket, Gurugram or DLF" autocomplete="off"></label>
+          <button class="btn btn--primary" type="submit">Search</button>
+        </form>
+      </div>
+      <div class="grid">
+        <a class="card card--row card--open span-6" href="/m/gardens-galleria">
+          <h3>Gardens Galleria, Sector 38A</h3>
+          <p>21 bays in basement B1, near the pedestrian lifts. Open for bookings 10 am to 11 pm.</p>
+          <div class="panel">
+            <div class="pk-in pk"><div class="pk-map">
+              <div class="pk-map__head"><span>Basement B1</span><span>Rows A to D</span></div>
+              <div class="pk-map__row"><div class="pk-bay"><b>A1</b></div><div class="pk-bay pk-bay--car"><b>A2</b></div><div class="pk-bay"><b>A3</b></div><div class="pk-bay"><b>A4</b></div><div class="pk-bay pk-bay--cone"><b>A5</b></div></div>
+              <div class="pk-aisle"></div>
+              <div class="pk-map__row pk-map__row--up"><div class="pk-bay"><b>B1</b></div><div class="pk-bay"><b>B2</b></div><div class="pk-bay pk-bay--car"><b>B3</b></div><div class="pk-bay"><b>B4</b></div><div class="pk-bay"><b>B5</b></div></div>
+            </div></div>
+          </div>
+        </a>
+        <a class="card card--row card--open span-6" href="/m/dlf-mall-of-india">
+          <h3>DLF Mall of India, Sector 18</h3>
+          <p>16 bays on level P1, opposite the lift lobby. Open for bookings 10 am to 11 pm.</p>
+          <div class="panel">
+            <div class="pk-in pk"><div class="pk-map">
+              <div class="pk-map__head"><span>Level P1</span><span>Rows A to C</span></div>
+              <div class="pk-map__row"><div class="pk-bay pk-bay--car"><b>A1</b></div><div class="pk-bay"><b>A2</b></div><div class="pk-bay"><b>A3</b></div><div class="pk-bay pk-bay--cone"><b>A4</b></div><div class="pk-bay"><b>A5</b></div><div class="pk-bay"><b>A6</b></div></div>
+              <div class="pk-aisle"></div>
+              <div class="pk-map__row pk-map__row--up"><div class="pk-bay"><b>B1</b></div><div class="pk-bay pk-bay--car"><b>B2</b></div><div class="pk-bay"><b>B3</b></div><div class="pk-bay"><b>B4</b></div><div class="pk-bay pk-bay--car"><b>B5</b></div><div class="pk-bay"><b>B6</b></div></div>
+            </div></div>
+          </div>
+        </a>
+      </div>
+      <p class="place-more"><a href="/places">See all places</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <h2 id="faq-h">Questions</h2>
+          <div class="panel pk-panel" style="margin-top: var(--s-7)">
+            <div class="pk-in pk"><div class="pk-card">
+              <small>Tell the attendant</small>
+              <p class="pk-note pk-field">Someone else is parked in my bay.</p>
+              <span class="pk-btn">Send to attendant</span>
+            </div></div>
+          </div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Do I still pay for mall parking?</h3><p>Yes. Take the mall's ticket at the gate as usual; the ₹10 an hour is only for keeping your bay.</p></div>
+          <div class="faq__item"><h3>What if I'm late for my bay?</h3><p>The bay waits 10 minutes after your start time, then goes back to other drivers.</p></div>
+          <div class="faq__item"><h3>Can I keep the bay longer?</h3><p>Add hours from your pass at ₹10 each, unless someone has booked the bay right after you.</p></div>
+          <div class="faq__item"><h3>Someone is in my bay. What now?</h3><p>Tap the button on your pass. The attendant sees it at once and can move you to a free bay.</p></div>
+          <div class="faq__item"><h3>How do I sign in to book a bay?</h3><p>With your Google account. Your phone and vehicle number are asked when you book.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Book a bay before you leave home</h2>
+        <p>₹10 an hour, paid online, held until 10 minutes after your start time.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#places">Book a bay<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Reserve Parking</a>
+          <p class="footer__lede">Reserved parking bays at malls in Noida, booked by the hour.</p>
+        </div>
+        <div class="span-2 start-7 footer__col"><h3>Parking</h3><ul><li><a href="#bays">Bays</a></li><li><a href="#steps">Steps</a></li><li><a href="#prices">Prices</a></li></ul></div>
+        <div class="span-2 start-9 footer__col"><h3>Places</h3><ul><li><a href="/m/gardens-galleria">Gardens Galleria</a></li><li><a href="/m/dlf-mall-of-india">DLF Mall of India</a></li></ul></div>
+        <div class="span-2 start-11 footer__col"><h3>Account</h3><ul><li><a href="/bookings">My bookings</a></li><li><a href="#faq">Questions</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Reserve Parking</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="#places">Book a bay</a>
+</nav>
+
+<!-- the account link: "Sign in" for visitors; once signed in it becomes "My bookings", and the first name shows beside it as plain text -->
+<script>
+fetch('/api/me', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+  const u = d && d.user; if (!u) return;
+  const full = (d.profile && d.profile.name) || u.name || (u.email ? u.email.split('@')[0] : '');
+  const first = String(full).split(' ')[0];
+  document.querySelectorAll('[data-account]').forEach(a => {
+    a.textContent = 'My bookings';
+    a.href = '/bookings';
+    if (first) {
+      const n = document.createElement('span');
+      n.className = 'nav__link';
+      n.textContent = first;
+      n.title = u.email || '';
+      a.before(n);
+    }
+  });
+}).catch(() => {});
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
